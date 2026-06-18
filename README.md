@@ -1,38 +1,46 @@
 # 32e jour du mois
 
-Un bocal numerique minimal pour noter les choses que l'on aimerait faire un jour, puis en tirer une pour une demi-journee dediee.
+Un petit bocal numerique pour noter les choses que l'on aimerait faire un jour, puis en tirer une pour une demi-journee dediee.
 
-## Deploiement GitHub Pages
+Application : https://cursedlake.github.io/32eme-jour-du-mois/
 
-Cette application est statique : aucun serveur, aucune base de donnees, aucun compte utilisateur. Les donnees restent dans le stockage local du navigateur.
+## Principe
 
-1. Cree un repository GitHub public, par exemple `32eme-jour-du-mois`.
-2. Pousse ce dossier sur GitHub.
-3. Dans le repository GitHub, va dans `Settings` puis `Pages`.
-4. Dans `Build and deployment`, choisis `Deploy from a branch`.
-5. Selectionne la branche `main` et le dossier `/root`.
-6. Enregistre.
+L'application sert a noter les phrases du type :
 
-L'URL aura la forme :
+- il faudrait que...
+- j'aimerais bien...
+- un jour, je devrais...
 
-```text
-https://TON-PSEUDO.github.io/32eme-jour-du-mois/
+Le but n'est pas de piocher dedans des que quelques minutes se liberent, mais de reserver une demi-journee et de faire uniquement la chose tiree jusqu'a ce qu'elle soit terminee.
+
+## Confidentialite
+
+Cette application est statique : pas de serveur applicatif, pas de compte, pas de base de donnees.
+
+Les donnees restent dans le stockage local du navigateur de l'appareil. Elles ne sont pas envoyees a GitHub ni a un service tiers.
+
+Le bouton `Exporter` cree un fichier JSON en clair contenant le bocal. Ce fichier doit etre garde comme une sauvegarde personnelle.
+
+## Installation iPhone
+
+1. Ouvrir https://cursedlake.github.io/32eme-jour-du-mois/ dans Safari.
+2. Toucher le bouton de partage.
+3. Choisir `Sur l'ecran d'accueil`.
+
+## Developpement local
+
+```bash
+python3 -m http.server 4173
 ```
 
-Sur l'iPhone, ouvre cette URL avec Safari puis utilise le bouton de partage et `Sur l'ecran d'accueil`.
+Puis ouvrir :
 
-## Migration depuis l'adresse locale
-
-Le stockage du navigateur depend de l'adresse du site. Les choses ajoutees sur `http://192.168...` ne seront donc pas visibles automatiquement sur `https://...`.
-
-1. Ouvre l'ancienne adresse locale.
-2. Utilise `Exporter`.
-3. Ouvre la nouvelle adresse GitHub Pages.
-4. Utilise `Importer` avec le fichier exporte.
+```text
+http://localhost:4173
+```
 
 ## Mise a jour
-
-Apres une modification :
 
 ```bash
 git add .
