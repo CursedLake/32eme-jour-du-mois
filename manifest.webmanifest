@@ -1,0 +1,23 @@
+{
+  "name": "32e jour du mois",
+  "short_name": "32e jour",
+  "description": "Un bocal numérique pour les choses à faire un jour.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f1e8",
+  "theme_color": "#f6f1e8",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

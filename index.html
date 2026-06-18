@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="32e jour" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>32e jour du mois</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <img class="app-mark" src="assets/icon-192.png" alt="" width="44" height="44" />
+        <div>
+          <p class="eyebrow" id="monthLabel">Ce mois-ci</p>
+          <h1>32e jour du mois</h1>
+        </div>
+      </header>
+
+      <section class="draw-zone" aria-labelledby="drawTitle">
+        <div class="draw-copy">
+          <p class="eyebrow">Demi-journée</p>
+          <h2 id="drawTitle">Tirage du mois</h2>
+        </div>
+        <div class="draw-card" id="drawCard">
+          <p class="empty-state">Aucun tirage en cours.</p>
+        </div>
+        <div class="draw-actions">
+          <button class="primary-action" id="drawButton" type="button">Tirer une chose</button>
+          <button class="secondary-action hidden" id="completeButton" type="button">Terminée</button>
+        </div>
+      </section>
+
+      <section class="entry-zone" aria-labelledby="entryTitle">
+        <div class="section-heading">
+          <h2 id="entryTitle">Bocal</h2>
+          <span class="count-pill" id="countLabel">0 chose</span>
+        </div>
+        <form class="entry-form" id="entryForm" autocomplete="off">
+          <label class="sr-only" for="ideaInput">Nouvelle chose</label>
+          <textarea
+            id="ideaInput"
+            name="idea"
+            maxlength="240"
+            rows="3"
+            placeholder="Il faudrait que..."
+            enterkeyhint="done"
+          ></textarea>
+          <div class="form-footer">
+            <p class="duplicate-note" id="duplicateNote" aria-live="polite"></p>
+            <button class="add-action" id="addButton" type="submit">Ajouter</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-zone" aria-labelledby="listTitle">
+        <div class="section-heading">
+          <h2 id="listTitle">En attente</h2>
+          <button class="icon-action" id="clearDoneButton" type="button" aria-label="Masquer l'historique">
+            <span aria-hidden="true">...</span>
+          </button>
+        </div>
+        <ul class="idea-list" id="ideaList"></ul>
+      </section>
+
+      <section class="history-zone hidden" id="historyZone" aria-labelledby="historyTitle">
+        <div class="section-heading">
+          <h2 id="historyTitle">Terminées</h2>
+          <span class="count-pill" id="historyCountLabel">0</span>
+        </div>
+        <ul class="idea-list muted-list" id="historyList"></ul>
+      </section>
+    </main>
+
+    <template id="ideaTemplate">
+      <li class="idea-item">
+        <p class="idea-text"></p>
+        <button class="remove-action" type="button">Retirer</button>
+      </li>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
