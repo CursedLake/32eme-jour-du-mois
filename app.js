@@ -11,12 +11,15 @@ const els = {
   drawCard: document.querySelector("#drawCard"),
   duplicateNote: document.querySelector("#duplicateNote"),
   entryForm: document.querySelector("#entryForm"),
+  exportButton: document.querySelector("#exportButton"),
   historyCountLabel: document.querySelector("#historyCountLabel"),
   historyList: document.querySelector("#historyList"),
   historyZone: document.querySelector("#historyZone"),
   ideaInput: document.querySelector("#ideaInput"),
   ideaList: document.querySelector("#ideaList"),
   ideaTemplate: document.querySelector("#ideaTemplate"),
+  importButton: document.querySelector("#importButton"),
+  importFile: document.querySelector("#importFile"),
   monthLabel: document.querySelector("#monthLabel"),
 };
 
@@ -29,6 +32,9 @@ els.ideaInput.addEventListener("input", updateDuplicateState);
 els.drawButton.addEventListener("click", drawIdea);
 els.completeButton.addEventListener("click", completeDraw);
 els.clearDoneButton.addEventListener("click", toggleHistory);
+els.exportButton.addEventListener("click", exportBackup);
+els.importButton.addEventListener("click", () => els.importFile.click());
+els.importFile.addEventListener("change", importBackup);
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -129,6 +135,47 @@ function toggleHistory() {
   state.showHistory = !state.showHistory;
   saveState();
   render();
+}
+
+function exportBackup() {
+  const backup = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data: state,
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `32e-jour-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function importBackup(event) {
+  const [file] = event.target.files;
+  event.target.value = "";
+  if (!file) return;
+
+  try {
+    const backup = JSON.parse(await file.text());
+    const data = backup?.data || backup;
+    if (!Array.isArray(data.items) || !Array.isArray(data.history)) {
+      throw new Error("Invalid backup");
+    }
+
+    state.items = data.items;
+    state.history = data.history;
+    state.activeDraw = data.activeDraw || null;
+    state.showHistory = Boolean(data.showHistory);
+    saveState();
+    render();
+  } catch {
+    els.duplicateNote.textContent = "Sauvegarde illisible.";
+    els.duplicateNote.classList.add("strong");
+  }
 }
 
 function render() {

@@ -102,7 +102,8 @@ h2 {
 .draw-zone,
 .entry-zone,
 .list-zone,
-.history-zone {
+.history-zone,
+.backup-zone {
   margin-top: 16px;
 }
 
@@ -155,6 +156,13 @@ h2 {
   grid-template-columns: 1fr;
   gap: 10px;
   margin-top: 14px;
+}
+
+.backup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
 }
 
 .primary-action,
@@ -354,7 +362,8 @@ textarea::placeholder {
   }
 
   .form-footer,
-  .idea-item {
+  .idea-item,
+  .backup-actions {
     grid-template-columns: 1fr;
   }
 

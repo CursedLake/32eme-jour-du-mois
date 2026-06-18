@@ -21,6 +21,15 @@ https://TON-PSEUDO.github.io/32eme-jour-du-mois/
 
 Sur l'iPhone, ouvre cette URL avec Safari puis utilise le bouton de partage et `Sur l'ecran d'accueil`.
 
+## Migration depuis l'adresse locale
+
+Le stockage du navigateur depend de l'adresse du site. Les choses ajoutees sur `http://192.168...` ne seront donc pas visibles automatiquement sur `https://...`.
+
+1. Ouvre l'ancienne adresse locale.
+2. Utilise `Exporter`.
+3. Ouvre la nouvelle adresse GitHub Pages.
+4. Utilise `Importer` avec le fichier exporte.
+
 ## Mise a jour
 
 Apres une modification :
